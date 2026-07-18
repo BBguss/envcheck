@@ -6,7 +6,7 @@ to get a first PR merged in an evening.
 ## Setup
 
 ```bash
-git clone https://github.com/<you>/envcheck.git
+git clone https://github.com/Bbguss/envcheck.git
 cd envcheck
 npm install
 npm run dev -- --help   # runs the CLI straight from source via tsx
@@ -19,14 +19,17 @@ npm test
 src/
   cli.ts             entry point — argument parsing, wiring things together
   parser.ts          reads .env-style files into key/value pairs
-  reporter.ts         prints results to the terminal
+  config.ts          loads and applies .envcheckrc (ignore list, severity overrides)
+  reporter.ts         prints results to the terminal, or as JSON with --json
   validators/
     types.ts          the Validator interface
     required.ts        checks for missing/empty keys
     format.ts           heuristic format checks (URL, port, boolean)
+    secrets.ts           flags values that look like leaked API keys/tokens
+    undeclared.ts        flags keys in .env not declared in .env.example
     index.ts            registry — new validators get added here
 tests/
-  *.test.ts           one test file per validator, uses node:test (no extra deps)
+  *.test.ts           one test file per validator (plus config.test.ts), uses node:test (no extra deps)
 ```
 
 ## Adding a new validator
@@ -54,10 +57,16 @@ This is the easiest and most welcome type of contribution.
 
 Ideas for validators that aren't built yet (pick one, or bring your own):
 
-- Detect values that look like secrets committed by mistake (e.g. `sk-live-...`)
-- Warn when a key exists in `.env` but is **not** declared in `.env.example`
-- Support `.env.<environment>` files (`.env.production`, `.env.test`)
-- JSON/YAML output mode for CI tooling
+- More secret patterns in `secrets.ts` (Google API keys, npm tokens, Twilio, etc.)
+- Detect duplicate keys within the same `.env` file
+- Warn on trailing whitespace or obviously mismatched quoting
+- A validator that checks values against a regex defined per-key in `.envcheckrc`
+
+Other good first issues outside of validators:
+
+- Support multiline values in `parser.ts` (currently one key=value per line)
+- A `--fix` flag that generates a `.env` stub from `.env.example`
+- Better error messages when `.envcheckrc` fails validation (currently just a raw JSON parse error)
 
 ## Pull request guidelines
 

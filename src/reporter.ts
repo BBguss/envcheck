@@ -38,6 +38,25 @@ export function report(issues: ValidationIssue[]): void {
   );
 }
 
+/** Machine-readable output for CI tooling — one JSON object, no color codes. */
+export function reportJson(issues: ValidationIssue[]): void {
+  const errors = issues.filter((i) => i.severity === "error");
+  const warnings = issues.filter((i) => i.severity === "warning");
+
+  console.log(
+    JSON.stringify(
+      {
+        ok: errors.length === 0,
+        errorCount: errors.length,
+        warningCount: warnings.length,
+        issues,
+      },
+      null,
+      2
+    )
+  );
+}
+
 /** Exit code helper: non-zero if there are any errors. */
 export function exitCode(issues: ValidationIssue[]): number {
   return issues.some((i) => i.severity === "error") ? 1 : 0;

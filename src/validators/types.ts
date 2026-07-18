@@ -4,6 +4,8 @@ export interface ValidationIssue {
   key: string;
   message: string;
   severity: Severity;
+  /** Name of the validator that produced this issue. Set by the CLI, not by validators themselves. */
+  validator?: string;
 }
 
 export interface Validator {

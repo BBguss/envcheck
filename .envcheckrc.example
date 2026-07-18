@@ -1,0 +1,7 @@
+{
+  "ignore": ["LEGACY_FEATURE_FLAG"],
+  "rules": {
+    "undeclared": "off",
+    "format": "error"
+  }
+}
