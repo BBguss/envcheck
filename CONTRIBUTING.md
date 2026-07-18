@@ -6,7 +6,7 @@ to get a first PR merged in an evening.
 ## Setup
 
 ```bash
-git clone https://github.com/Bbguss/envcheck.git
+git clone https://github.com/BBguss/envcheck.git
 cd envcheck
 npm install
 npm run dev -- --help   # runs the CLI straight from source via tsx

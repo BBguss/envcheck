@@ -1,7 +1,7 @@
 # envcheck
 
 [![npm version](https://img.shields.io/npm/v/envcheck.svg)](https://www.npmjs.com/package/envcheck)
-[![CI](https://img.shields.io/github/actions/workflow/status/Bbguss/envcheck/ci.yml?branch=main)](../../actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/BBguss/envcheck/ci.yml?branch=main)](../../actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
