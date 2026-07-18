@@ -7,16 +7,16 @@ import { loadConfig, applyConfig } from "./config.js";
 import type { ValidationIssue } from "./validators/index.js";
 
 function printHelp(): void {
-  console.log(`envcheck — validate your .env against .env.example
+  console.log(`envprowl — validate your .env against .env.example
 
 Usage:
-  envcheck [options]
+  envprowl [options]
 
 Options:
   --env <path>          Path to your actual env file (default: .env)
   --example <path>      Path to your example env file (default: .env.example)
   --environment <name>  Layer .env.<name> on top of --env (e.g. "production" -> .env.production)
-  --config <path>       Path to your config file (default: .envcheckrc)
+  --config <path>       Path to your config file (default: .envprowlrc)
   --json                Print machine-readable JSON instead of colored text
   -h, --help            Show this help message
 `);
@@ -28,7 +28,7 @@ function main(): void {
       env: { type: "string", default: ".env" },
       example: { type: "string", default: ".env.example" },
       environment: { type: "string" },
-      config: { type: "string", default: ".envcheckrc" },
+      config: { type: "string", default: ".envprowlrc" },
       json: { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
     },

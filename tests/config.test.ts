@@ -5,12 +5,12 @@ import { loadConfig, applyConfig } from "../src/config.js";
 import type { ValidationIssue } from "../src/validators/types.js";
 
 test("loadConfig returns empty defaults when file is absent", () => {
-  const config = loadConfig("/tmp/does-not-exist.envcheckrc");
+  const config = loadConfig("/tmp/does-not-exist.envprowlrc");
   assert.deepEqual(config, { ignore: [], rules: {} });
 });
 
 test("loadConfig parses ignore and rules from a real file", () => {
-  const path = "/tmp/envcheck-test.envcheckrc";
+  const path = "/tmp/envprowl-test.envprowlrc";
   writeFileSync(path, JSON.stringify({ ignore: ["FOO"], rules: { format: "off" } }));
 
   const config = loadConfig(path);

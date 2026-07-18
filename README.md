@@ -1,18 +1,18 @@
-# envcheck
+# envprowl
 
-[![npm version](https://img.shields.io/npm/v/envcheck.svg)](https://www.npmjs.com/package/envcheck)
-[![CI](https://img.shields.io/github/actions/workflow/status/BBguss/envcheck/ci.yml?branch=main)](../../actions)
+[![npm version](https://img.shields.io/npm/v/envprowl.svg)](https://www.npmjs.com/package/envprowl)
+[![CI](https://img.shields.io/github/actions/workflow/status/BBguss/envprowl/ci.yml?branch=main)](../../actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
 **Catch missing or malformed environment variables before your app crashes on startup.**
  
 Most projects ship a `.env.example`, but nothing actually enforces that a
-developer's local `.env` matches it. `envcheck` closes that gap — one
+developer's local `.env` matches it. `envprowl` closes that gap — one
 command, zero config, zero runtime dependencies.
  
 ```console
-$ envcheck
+$ envprowl
 Errors (2)
   ✖ DATABASE_URL — Missing from .env (declared in .env.example)
   ✖ SERVER_PORT — Expected a valid port number (got "abc")
@@ -27,7 +27,7 @@ Warnings (1)
  
 ## Table of contents
  
-- [Why envcheck](#why-envcheck)
+- [Why envprowl](#why-envprowl)
 - [Installation](#installation)
 - [Usage](#usage)
 - [CI / pre-run integration](#ci--pre-run-integration)
@@ -38,11 +38,11 @@ Warnings (1)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License](#license)
-## Why envcheck
+## Why envprowl
  
 Every team eventually hits the same failure mode: someone pulls the repo,
 forgets to fill in a required variable, and gets a confusing runtime error
-ten layers deep instead of a clear message up front. `envcheck` turns that
+ten layers deep instead of a clear message up front. `envprowl` turns that
 into a five-second, human-readable check that runs *before* your app does:
  
 - **No forgotten variables.** Anything declared in `.env.example` is
@@ -56,13 +56,13 @@ into a five-second, human-readable check that runs *before* your app does:
 ## Installation
  
 ```bash
-npm install --save-dev envcheck
+npm install --save-dev envprowl
 ```
  
 Or run it without installing, via `npx`:
  
 ```bash
-npx envcheck
+npx envprowl
 ```
  
 Requires Node.js 18 or later.
@@ -70,13 +70,13 @@ Requires Node.js 18 or later.
 ## Usage
  
 ```bash
-envcheck                          # reads .env and .env.example from the cwd
-envcheck --env .env.local         # point to a different actual-values file
-envcheck --example .env.sample    # point to a different example/template file
-envcheck --environment production # layer .env.production on top of .env
-envcheck --config custom.json     # use a config file other than .envcheckrc
-envcheck --json                   # machine-readable output
-envcheck --help                   # show all options
+envprowl                          # reads .env and .env.example from the cwd
+envprowl --env .env.local         # point to a different actual-values file
+envprowl --example .env.sample    # point to a different example/template file
+envprowl --environment production # layer .env.production on top of .env
+envprowl --config custom.json     # use a config file other than .envprowlrc
+envprowl --json                   # machine-readable output
+envprowl --help                   # show all options
 ```
  
 Exit codes:
@@ -88,7 +88,7 @@ Exit codes:
  
 ## CI / pre-run integration
  
-Because `envcheck` exits non-zero on error, it drops cleanly into existing
+Because `envprowl` exits non-zero on error, it drops cleanly into existing
 scripts and pipelines.
  
 **npm scripts:**
@@ -96,8 +96,8 @@ scripts and pipelines.
 ```json
 {
   "scripts": {
-    "predev": "envcheck",
-    "prestart": "envcheck",
+    "predev": "envprowl",
+    "prestart": "envprowl",
     "dev": "next dev",
     "start": "node server.js"
   }
@@ -108,12 +108,12 @@ scripts and pipelines.
  
 ```yaml
 - name: Validate environment configuration
-  run: npx envcheck --example .env.example --env .env.ci
+  run: npx envprowl --example .env.example --env .env.ci
 ```
  
 ## Validators
  
-`envcheck` ships with four validators enabled by default. Each one is a
+`envprowl` ships with four validators enabled by default. Each one is a
 small, independent module — see [Contributing](#contributing) to add your own.
  
 | Validator    | Severity        | Checks                                                                                     |
@@ -125,8 +125,8 @@ small, independent module — see [Contributing](#contributing) to add your own.
  
 ## Configuration
  
-Drop a `.envcheckrc` (JSON) in your project root to customize behavior —
-see [`.envcheckrc.example`](./.envcheckrc.example):
+Drop a `.envprowlrc` (JSON) in your project root to customize behavior —
+see [`.envprowlrc.example`](./.envprowlrc.example):
  
 ```json
 {
@@ -150,7 +150,7 @@ Layer environment-specific overrides on top of your base `.env` with
 (values there win over the base file):
  
 ```bash
-envcheck --environment production   # merges .env + .env.production
+envprowl --environment production   # merges .env + .env.production
 ```
  
 ## JSON output
@@ -159,7 +159,7 @@ For CI systems or scripts that want structured output instead of colored
 text, pass `--json`:
  
 ```bash
-$ envcheck --json
+$ envprowl --json
 {
   "ok": false,
   "errorCount": 1,

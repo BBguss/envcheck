@@ -1,10 +1,10 @@
 {
-  "name": "envcheck",
+  "name": "envprowl",
   "version": "0.1.0",
   "description": "Validate your project's environment variables before you run it.",
   "type": "module",
   "bin": {
-    "envcheck": "./dist/cli.js"
+    "envprowl": "./dist/cli.js"
   },
   "main": "./dist/cli.js",
   "scripts": {

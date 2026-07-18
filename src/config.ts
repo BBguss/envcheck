@@ -1,22 +1,22 @@
 import { readFileSync, existsSync } from "node:fs";
 import type { ValidationIssue, Severity } from "./validators/types.js";
 
-export interface EnvCheckConfig {
+export interface EnvProwlConfig {
     /** Keys to skip entirely, across all validators. */
     ignore: string[];
     /** Per-validator severity override. "off" disables the validator's issues entirely. */
     rules: Record<string, Severity | "off">;
 }
 
-const DEFAULT_CONFIG: EnvCheckConfig = { ignore: [], rules: {} };
+const DEFAULT_CONFIG: EnvProwlConfig = { ignore: [], rules: {} };
 
 /**
- * Loads .envcheckrc (JSON) from the given path, if it exists.
+ * Loads .envprowlrc (JSON) from the given path, if it exists.
  * Returns the default (empty) config if the file is absent.
  * Throws if the file exists but isn't valid JSON — a broken config
  * should fail loudly rather than silently behave as "no config".
  */
-export function loadConfig(path = ".envcheckrc"): EnvCheckConfig {
+export function loadConfig(path = ".envprowlrc"): EnvProwlConfig {
     if (!existsSync(path)) return DEFAULT_CONFIG;
 
     let parsed: unknown;
@@ -26,7 +26,7 @@ export function loadConfig(path = ".envcheckrc"): EnvCheckConfig {
         throw new Error(`Could not parse ${path} as JSON: ${(err as Error).message}`);
     }
 
-    const obj = (parsed ?? {}) as Partial<EnvCheckConfig>;
+    const obj = (parsed ?? {}) as Partial<EnvProwlConfig>;
     return {
         ignore: Array.isArray(obj.ignore) ? obj.ignore : [],
         rules: typeof obj.rules === "object" && obj.rules !== null ? obj.rules : {},
@@ -34,7 +34,7 @@ export function loadConfig(path = ".envcheckrc"): EnvCheckConfig {
 }
 
 /**
- * Applies an EnvCheckConfig to a list of issues:
+ * Applies an EnvProwlConfig to a list of issues:
  *  - drops issues for ignored keys
  *  - drops issues from validators set to "off"
  *  - overrides severity for validators with an explicit error/warning rule
@@ -44,7 +44,7 @@ export function loadConfig(path = ".envcheckrc"): EnvCheckConfig {
  */
 export function applyConfig(
     issues: ValidationIssue[],
-    config: EnvCheckConfig
+    config: EnvProwlConfig
 ): ValidationIssue[] {
     return issues
         .filter((issue) => !config.ignore.includes(issue.key))

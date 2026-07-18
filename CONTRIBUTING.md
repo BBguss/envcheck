@@ -1,4 +1,4 @@
-# Contributing to envcheck
+# Contributing to envprowl
 
 Thanks for considering it — this project is intentionally small so it's easy
 to get a first PR merged in an evening.
@@ -6,8 +6,8 @@ to get a first PR merged in an evening.
 ## Setup
 
 ```bash
-git clone https://github.com/BBguss/envcheck.git
-cd envcheck
+git clone https://github.com/BBguss/envprowl.git
+cd envprowl
 npm install
 npm run dev -- --help   # runs the CLI straight from source via tsx
 npm test
@@ -19,7 +19,7 @@ npm test
 src/
   cli.ts             entry point — argument parsing, wiring things together
   parser.ts          reads .env-style files into key/value pairs
-  config.ts          loads and applies .envcheckrc (ignore list, severity overrides)
+  config.ts          loads and applies .envprowlrc (ignore list, severity overrides)
   reporter.ts         prints results to the terminal, or as JSON with --json
   validators/
     types.ts          the Validator interface
@@ -60,13 +60,13 @@ Ideas for validators that aren't built yet (pick one, or bring your own):
 - More secret patterns in `secrets.ts` (Google API keys, npm tokens, Twilio, etc.)
 - Detect duplicate keys within the same `.env` file
 - Warn on trailing whitespace or obviously mismatched quoting
-- A validator that checks values against a regex defined per-key in `.envcheckrc`
+- A validator that checks values against a regex defined per-key in `.envprowlrc`
 
 Other good first issues outside of validators:
 
 - Support multiline values in `parser.ts` (currently one key=value per line)
 - A `--fix` flag that generates a `.env` stub from `.env.example`
-- Better error messages when `.envcheckrc` fails validation (currently just a raw JSON parse error)
+- Better error messages when `.envprowlrc` fails validation (currently just a raw JSON parse error)
 
 ## Pull request guidelines
 
